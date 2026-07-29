@@ -1,8 +1,11 @@
 import "./globals.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import { Analytics } from "@vercel/analytics/react";
 
 export const metadata = {
-  title: "Daihatsu Rocky Owners Sri Lanka | DROSL",
-  description: "The independent community for Daihatsu Rocky owners in Sri Lanka. Connect, share knowledge, join meetups, and become part of the ultimate Rocky network.",
+  title: "Daihatsu Rocky Owners Club Sri Lanka | DROCSL",
+  description: "The independent community for Daihatsu Rocky owners club in Sri Lanka. Connect, share knowledge, join meetups, and become part of the ultimate Rocky network.",
 };
 
 export default function RootLayout({ children }) {
@@ -16,7 +19,12 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Analytics />
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -1,25 +1,79 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
+
+const allGalleryItems = [
+  { src: "/images/cars_optimized/Lasadh-Colombo-1.jpg", alt: "Daihatsu Rocky - Lasadh", loc: "COLOMBO", tag: "LASADH" },
+  { src: "/images/cars_optimized/Aravinda-Colombo-1.jpg", alt: "Daihatsu Rocky - Aravinda", loc: "COLOMBO", tag: "ARAVINDA" },
+  { src: "/images/cars_optimized/Tharindu-Colombo-1.jpg", alt: "Daihatsu Rocky - Tharindu", loc: "COLOMBO", tag: "THARINDU" },
+  { src: "/images/cars_optimized/Sandun-Colombo-1.jpg", alt: "Daihatsu Rocky beach ride - Sandun", loc: "COLOMBO", tag: "SANDUN" },
+  { src: "/images/cars_optimized/Leo-Kandy-1.jpg", alt: "Daihatsu Rocky - Leo", loc: "KANDY", tag: "LEO" },
+  { src: "/images/cars_optimized/Chathura-Ella-1.jpg", alt: "Daihatsu Rocky rig - Chathura", loc: "ELLA", tag: "CHATHURA" },
+  { src: "/images/cars_optimized/Chathura-Ella-2.jpg", alt: "Daihatsu Rocky trail - Chathura", loc: "ELLA", tag: "CHATHURA" },
+  { src: "/images/cars_optimized/Aruna-Jaffna-1.jpg", alt: "Daihatsu Rocky - Aruna", loc: "JAFFNA", tag: "ARUNA" },
+  { src: "/images/cars_optimized/Aruna-Jaffna-2.jpg", alt: "Daihatsu Rocky - Aruna", loc: "JAFFNA", tag: "ARUNA" },
+  { src: "/images/cars_optimized/Chathura-Kataragama.jpg", alt: "Daihatsu Rocky - Chathura", loc: "KATARAGAMA", tag: "CHATHURA" },
+  { src: "/images/cars_optimized/Aravinda-Sigiriya-1.jpg", alt: "Daihatsu Rocky - Aravinda", loc: "SIGIRIYA", tag: "ARAVINDA" },
+  { src: "/images/cars_optimized/Ramith-Colombo-1.jpg", alt: "Daihatsu Rocky - Ramith", loc: "COLOMBO", tag: "RAMITH" },
+];
 
 export default function Home() {
-  const [scrolled, setScrolled] = useState(false);
-  const headerRef = useRef(null);
+  const [galleryItems, setGalleryItems] = useState([]);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
+  // 1. Load 3 random preview items on mount (ensuring at least one is Chathura's ride)
   useEffect(() => {
-    // 1. Sticky Header scroll behavior
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+    const shuffleArray = (array) => {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
+    
+    const chathuraItems = allGalleryItems.filter(item => item.tag === "CHATHURA");
+    const otherItems = allGalleryItems.filter(item => item.tag !== "CHATHURA");
+    
+    const shuffledChathura = shuffleArray(chathuraItems);
+    const shuffledOthers = shuffleArray(otherItems);
+    
+    const selected = [shuffledChathura[0], ...shuffledOthers.slice(0, 2)];
+    setGalleryItems(shuffleArray(selected));
+  }, []);
+
+  // 2. Body scroll lock when lightbox is active
+  useEffect(() => {
+    if (lightboxIndex !== null) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [lightboxIndex]);
+
+  // 3. Lightbox keyboard controls
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) => (prev + 1) % galleryItems.length);
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, galleryItems.length]);
 
-    // 2. Smooth scrolling for internal anchors
+  // 4. Smooth scrolling for internal anchor links
+  useEffect(() => {
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     const handleAnchorClick = (e) => {
       const targetId = e.currentTarget.getAttribute("href");
@@ -28,7 +82,8 @@ export default function Home() {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        const headerHeight = headerRef.current ? headerRef.current.offsetHeight : 80;
+        const headerElement = document.getElementById("main-header");
+        const headerHeight = headerElement ? headerElement.offsetHeight : 80;
         const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
 
         window.scrollTo({
@@ -42,8 +97,18 @@ export default function Home() {
       link.addEventListener("click", handleAnchorClick);
     });
 
-    // 3. Scroll Reveal animations
+    return () => {
+      anchorLinks.forEach(link => {
+        link.removeEventListener("click", handleAnchorClick);
+      });
+    };
+  }, []);
+
+  // 5. Scroll Reveal animations (triggers when galleryItems populate)
+  useEffect(() => {
     const revealElements = document.querySelectorAll(".reveal");
+    if (revealElements.length === 0) return;
+
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -61,38 +126,12 @@ export default function Home() {
     });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      anchorLinks.forEach(link => {
-        link.removeEventListener("click", handleAnchorClick);
-      });
       revealObserver.disconnect();
     };
-  }, []);
+  }, [galleryItems]);
 
   return (
     <>
-      {/* Sticky Header */}
-      <header id="main-header" ref={headerRef} className={scrolled ? "scrolled" : ""}>
-        <div className="header-container">
-          <a href="#" className="logo-lockup">
-            <img src="/images/logo_new.png" alt="Daihatsu Rocky Owners Sri Lanka" className="header-logo" />
-          </a>
-          <nav className="header-actions">
-            <a href="https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD" target="_blank" rel="noopener noreferrer"
-              className="btn btn-secondary btn-sm header-cta">
-              <span className="btn-text">Join WhatsApp</span>
-              <span className="btn-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-                  strokeLinejoin="round" width="16" height="16">
-                  <path
-                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
-              </span>
-            </a>
-          </nav>
-        </div>
-      </header>
-
       {/* Hero Section */}
       <section id="hero" style={{ backgroundImage: "url('/images/rocky_hero.jpg')" }}>
         <div className="hero-bg-overlay"></div>
@@ -169,27 +208,21 @@ export default function Home() {
                 <div className="bracket top-right"></div>
                 <div className="bracket bottom-left"></div>
                 <div className="bracket bottom-right"></div>
-                {/* Technical outline graphic of Rocky */}
                 <div className="blueprint-bg">
                   <svg className="rocky-blueprint" viewBox="0 0 400 250" fill="none" stroke="currentColor">
-                    {/* Outer outline */}
                     <path
                       d="M20,180 L80,180 A35,35 0 0,1 150,180 L250,180 A35,35 0 0,1 320,180 L380,180 L380,140 L350,80 L200,80 L180,60 L90,60 L20,130 Z"
                       strokeWidth="2" strokeDasharray="8 4" />
-                    {/* Wheels */}
                     <circle cx="115" cy="180" r="30" strokeWidth="3" />
                     <circle cx="115" cy="180" r="12" strokeWidth="1.5" />
                     <circle cx="285" cy="180" r="30" strokeWidth="3" />
                     <circle cx="285" cy="180" r="12" strokeWidth="1.5" />
-                    {/* Windows/Cabin */}
                     <path d="M100,75 L175,75 L190,95 L100,95 Z" strokeWidth="1.5" />
                     <path d="M205,95 L200,80 L335,80 L315,115 L205,115 Z" strokeWidth="1.5" />
-                    {/* Details */}
                     <line x1="20" y1="130" x2="380" y2="130" strokeWidth="1" strokeDasharray="2 2" />
                     <rect x="345" y="125" width="30" height="25" strokeWidth="1.5" />
                     <path d="M180,60 L180,130" strokeWidth="1" />
                     <path d="M90,60 L90,130" strokeWidth="1" />
-                    {/* Text elements */}
                     <text x="30" y="40" fill="currentColor" fontFamily="var(--font-mono)" fontSize="10"
                       letterSpacing="1">D-ROCKY // SPEC-SL: 4X4</text>
                     <text x="300" y="230" fill="currentColor" fontFamily="var(--font-mono)" fontSize="9"
@@ -212,155 +245,156 @@ export default function Home() {
           </div>
 
           <div className="gallery-grid">
-            {/* Gallery Item 1 */}
-            <div className="gallery-item reveal reveal-delay-1">
-              <div className="gallery-img-wrapper">
+            {galleryItems.map((item, index) => {
+              const delayClass = `reveal-delay-${(index % 3) + 1}`;
+              return (
+                <div
+                  key={item.src}
+                  className={`gallery-item reveal ${delayClass}`}
+                  onClick={() => setLightboxIndex(index)}
+                >
+                  <div className="gallery-img-wrapper">
+                    <div className="bracket top-left"></div>
+                    <div className="bracket top-right"></div>
+                    <div className="bracket bottom-left"></div>
+                    <div className="bracket bottom-right"></div>
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                    <div className="gallery-info">
+                      <span className="gallery-loc">{item.loc}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "40px" }} className="reveal">
+            <a href="/gallery" className="btn btn-secondary">
+              <span className="btn-text">View All Rides (11)</span>
+              <span className="btn-icon">&#8594;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects & Group Buys Section */}
+      <section id="projects">
+        <div className="container">
+          <div className="section-tag">// COMMUNITY LABS</div>
+          <div className="projects-header reveal">
+            <h2 className="section-title">COMMUNITY PROJECTS & GROUP BUYS</h2>
+            <p className="section-desc">
+              Coordinated group purchases, safety upgrades, and custom-designed gear tailored specifically for the Daihatsu Rocky. Upgrade your rig together.
+            </p>
+          </div>
+
+          {/* Active Status Announcement Banner */}
+          <div className="projects-alert-banner reveal" style={{ borderColor: "var(--color-red)" }}>
+            <div className="alert-icon" style={{ color: "var(--color-red)" }}>📢</div>
+            <div className="alert-content">
+              <div className="alert-title" style={{ color: "var(--color-red)" }}>STATUS: ACTIVE RUN — SAFETY FIRE EXTINGUISHER (ROUND 2)</div>
+              <p className="alert-text">
+                Round 2 is now officially open! Secure your dry powder fire extinguisher and custom cargo mount. Order window runs from <strong>July 29 to August 05, 2026</strong>. Register your order in our <a href="https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD" target="_blank" rel="noopener noreferrer" className="alert-link">WhatsApp Group</a>.
+              </p>
+            </div>
+          </div>
+
+          <div className="past-projects-divider reveal">
+            <span className="past-projects-label">// PAST RUNS & COMPLETED PROJECTS</span>
+            <span className="past-projects-accent"></span>
+          </div>
+
+          <div className="projects-grid">
+            {/* Project 1 */}
+            <div className="project-card reveal reveal-delay-1">
+              <span className="project-status pending">DELIVERING</span>
+              <div className="project-img-wrapper">
                 <div className="bracket top-left"></div>
                 <div className="bracket top-right"></div>
                 <div className="bracket bottom-left"></div>
                 <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Lasadh-Colombo-1.jpg" alt="Daihatsu Rocky - Lasadh" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">COLOMBO</span>
-                  <span className="gallery-tag">LASADH</span>
-                </div>
+                <img src="/images/custom_phone_holder.png" alt="Custom 3D-Printed Phone Mount" />
+              </div>
+              <div className="project-content">
+                <span className="project-tag">CABIN INTERIOR / UTILITY</span>
+                <h3 className="project-title">Custom Phone Mount</h3>
+                <p className="project-text">
+                  A custom-engineered smartphone holder designed specifically for the Daihatsu Rocky dashboard air vent slots. High-strength ABS plastic, vibration-free, and sleek integration.
+                </p>
+                <table className="project-spec-table">
+                  <tbody>
+                    <tr>
+                      <td className="label">Item</td>
+                      <td className="value">Custom Phone Holder</td>
+                    </tr>
+                    <tr>
+                      <td className="label">Order Window</td>
+                      <td className="value">Jul 10 - Jul 20, 2026</td>
+                    </tr>
+                    <tr>
+                      <td className="label">Total Orders</td>
+                      <td className="value">8 Units</td>
+                    </tr>
+                    <tr>
+                      <td className="label">Delivery</td>
+                      <td className="value" style={{ color: "var(--color-warning-yellow)" }}>In Progress</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD" target="_blank" rel="noopener noreferrer" className="btn btn-secondary project-btn">
+                  INQUIRE FOR NEXT RUN
+                </a>
               </div>
             </div>
 
-            {/* Gallery Item 2 */}
-            <div className="gallery-item reveal reveal-delay-2">
-              <div className="gallery-img-wrapper">
+            {/* Project 2 */}
+            <div className="project-card reveal reveal-delay-2" style={{ borderColor: "var(--color-red)" }}>
+              <span className="project-status active">ACTIVE</span>
+              <div className="project-img-wrapper">
                 <div className="bracket top-left"></div>
                 <div className="bracket top-right"></div>
                 <div className="bracket bottom-left"></div>
                 <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Lasadh-Colombo-2.jpg" alt="Daihatsu Rocky - Lasadh" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">COLOMBO</span>
-                  <span className="gallery-tag">LASADH</span>
-                </div>
+                <img src="/images/fire_extinguisher_kit.png" alt="Safety Fire Extinguisher" />
+              </div>
+              <div className="project-content">
+                <span className="project-tag">SAFETY GEAR / COMPLIANCE</span>
+                <h3 className="project-title">Safety Fire Extinguisher</h3>
+                <p className="project-text">
+                  Heavy-duty dry powder automotive fire extinguisher. Bundled with a custom-fabricated quick-release bracket that installs directly onto the Rocky's factory cargo tie-down points.
+                </p>
+                <table className="project-spec-table">
+                  <tbody>
+                    <tr>
+                      <td className="label">Item</td>
+                      <td className="value">2kg Dry Powder Extinguisher</td>
+                    </tr>
+                    <tr>
+                      <td className="label">Order Window</td>
+                      <td className="value">Jul 29 - Aug 05, 2026</td>
+                    </tr>
+                    <tr>
+                      <td className="label">Total Orders</td>
+                      <td className="value">Round 2 Open</td>
+                    </tr>
+                    <tr>
+                      <td className="label">Status</td>
+                      <td className="value" style={{ color: "var(--color-red)" }}>Open for Orders</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <a href="https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD" target="_blank" rel="noopener noreferrer" className="btn btn-primary project-btn">
+                  JOIN GROUP BUY
+                </a>
               </div>
             </div>
+          </div>
 
-            {/* Gallery Item 3 */}
-            <div className="gallery-item reveal reveal-delay-3">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Aravinda-Colombo-1.jpg" alt="Daihatsu Rocky - Aravinda" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">COLOMBO</span>
-                  <span className="gallery-tag">ARAVINDA</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 4 */}
-            <div className="gallery-item reveal reveal-delay-1">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Aravinda-Colombo-2.jpg" alt="Daihatsu Rocky off-road - Aravinda" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">COLOMBO</span>
-                  <span className="gallery-tag">ARAVINDA</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 5 */}
-            <div className="gallery-item reveal reveal-delay-2">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Tharindu-Colombo-1.jpg" alt="Daihatsu Rocky - Tharindu" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">COLOMBO</span>
-                  <span className="gallery-tag">THARINDU</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 6 */}
-            <div className="gallery-item reveal reveal-delay-3">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Sandun-Colombo-1.jpg" alt="Daihatsu Rocky beach ride - Sandun" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">COLOMBO</span>
-                  <span className="gallery-tag">SANDUN</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 7 */}
-            <div className="gallery-item reveal reveal-delay-1">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Leo-Kandy-1.jpg" alt="Daihatsu Rocky - Leo" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">KANDY</span>
-                  <span className="gallery-tag">LEO</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 8 */}
-            <div className="gallery-item reveal reveal-delay-2">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Chathura-Ella-1.jpg" alt="Daihatsu Rocky rig - Chathura" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">ELLA</span>
-                  <span className="gallery-tag">CHATHURA</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 9 */}
-            <div className="gallery-item reveal reveal-delay-3">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Chathura-Ella-2.jpg" alt="Daihatsu Rocky trail - Chathura" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">ELLA</span>
-                  <span className="gallery-tag">CHATHURA</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Gallery Item 10 */}
-            <div className="gallery-item reveal reveal-delay-1">
-              <div className="gallery-img-wrapper">
-                <div className="bracket top-left"></div>
-                <div className="bracket top-right"></div>
-                <div className="bracket bottom-left"></div>
-                <div className="bracket bottom-right"></div>
-                <img src="/images/cars_optimized/Aruna-Jaffna-1.jpg" alt="Daihatsu Rocky - Aruna" loading="lazy" />
-                <div className="gallery-info">
-                  <span className="gallery-loc">JAFFNA</span>
-                  <span className="gallery-tag">ARUNA</span>
-                </div>
-              </div>
-            </div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "48px" }} className="reveal">
+            <a href="/projects" className="btn btn-secondary">
+              <span className="btn-text">View All Projects</span>
+              <span className="btn-icon">&#8594;</span>
+            </a>
           </div>
         </div>
       </section>
@@ -391,45 +425,59 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer Section */}
-      <footer>
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <a href="#" className="logo-lockup">
-                <img src="/images/logo_new.png" alt="Daihatsu Rocky Owners Sri Lanka" className="footer-logo" />
-              </a>
-              <p className="disclaimer">
-                Independent owners' community — not affiliated with Daihatsu Motor Co. or local agents.
-              </p>
-            </div>
+      {/* Lightbox Preview Overlay */}
+      {lightboxIndex !== null && (
+        <div
+          className={`lightbox-overlay ${lightboxIndex !== null ? "active" : ""}`}
+          onClick={() => setLightboxIndex(null)}
+        >
+          <button
+            className="lightbox-btn lightbox-close"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex(null);
+            }}
+          >
+            CLOSE [ESC]
+          </button>
 
-            <div className="footer-links-group">
-              <div className="footer-label">COMMUNITY LINKS</div>
-              <ul className="footer-links">
-                <li><a href="https://forms.gle/qzbt2YLYWcgsU4Di6" target="_blank" rel="noopener noreferrer">Register Form</a></li>
-                <li><a href="#about">About the Club</a></li>
-                <li><a href="#gallery">Spotted Gallery</a></li>
-              </ul>
-            </div>
+          <button
+            className="lightbox-btn lightbox-prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+            }}
+          >
+            &#8592;
+          </button>
 
-            <div className="footer-links-group">
-              <div className="footer-label">SOCIALS</div>
-              <ul className="footer-links">
-                <li><a href="https://www.facebook.com/share/g/14etbxDtwHV/?mibextid=wwXIfr" target="_blank"
-                  rel="noopener noreferrer">Facebook Group</a></li>
-                <li><a href="https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD" target="_blank" rel="noopener noreferrer">WhatsApp
-                  Group</a></li>
-              </ul>
+          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <div className="lightbox-img-wrapper">
+              <div className="bracket top-left"></div>
+              <div className="bracket top-right"></div>
+              <div className="bracket bottom-left"></div>
+              <div className="bracket bottom-right"></div>
+              <img
+                src={galleryItems[lightboxIndex]?.src}
+                alt={galleryItems[lightboxIndex]?.alt}
+              />
+            </div>
+            <div className="lightbox-caption">
+              {galleryItems[lightboxIndex]?.loc}
             </div>
           </div>
 
-          <div className="footer-bottom">
-            <p className="copyright">&copy; 2026 ROCKY OWNERS SRI LANKA. ALL RIGHTS RESERVED.</p>
-            <p className="mono-meta">LOC: LKA // STATUS: ACTIVE</p>
-          </div>
+          <button
+            className="lightbox-btn lightbox-next"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex((prev) => (prev + 1) % galleryItems.length);
+            }}
+          >
+            &#8594;
+          </button>
         </div>
-      </footer>
+      )}
     </>
   );
 }
