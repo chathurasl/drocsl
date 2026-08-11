@@ -21,10 +21,11 @@ export default function Footer() {
           <div className="footer-links-group">
             <div className="footer-label">COMMUNITY LINKS</div>
             <ul className="footer-links">
-              <li><a href="https://forms.gle/qzbt2YLYWcgsU4Di6" target="_blank" rel="noopener noreferrer">Register Form</a></li>
+              <li><a href="https://my.drocsl.online/register" target="_blank" rel="noopener noreferrer">Register Form</a></li>
               <li><a href={pathname === "/" ? "#about" : "/#about"}>About the Club</a></li>
               <li className={pathname === "/gallery" ? "active" : ""}><a href="/gallery">Spotted Gallery</a></li>
               <li className={pathname === "/guides" ? "active" : ""}><a href="/guides">Guides & DIY</a></li>
+              <li className={pathname === "/manuals" ? "active" : ""}><a href="/manuals">Manuals & Docs</a></li>
               <li className={pathname === "/projects" ? "active" : ""}><a href="/projects">Group Buys & Projects</a></li>
             </ul>
           </div>

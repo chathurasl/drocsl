@@ -57,6 +57,9 @@ export default function Header() {
             <a href="/guides" className={`nav-link-item ${pathname === "/guides" ? "active" : ""}`}>
               Guides
             </a>
+            <a href="/manuals" className={`nav-link-item ${pathname === "/manuals" ? "active" : ""}`}>
+              Manuals
+            </a>
             <a href="/projects" className={`nav-link-item ${pathname === "/projects" ? "active" : ""}`}>
               Projects
             </a>
