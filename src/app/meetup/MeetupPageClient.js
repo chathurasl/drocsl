@@ -1,33 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import RockyCountdown from "../../components/RockyCountdown";
 
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Nature+Lovers+Resort+Wagawatta+Horana";
-const EVENT_TARGET_MS = new Date("2027-01-30T09:00:00+05:30").getTime();
-
-function getTimeRemaining() {
-  const diff = Math.max(0, EVENT_TARGET_MS - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-    started: diff === 0,
-  };
-}
 
 export default function MeetupPageClient() {
-  const [countdown, setCountdown] = useState(null);
   const [posterOpen, setPosterOpen] = useState(false);
-
-  useEffect(() => {
-    setCountdown(getTimeRemaining());
-    const timer = setInterval(() => {
-      setCountdown(getTimeRemaining());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = posterOpen ? "hidden" : "";
@@ -82,20 +62,8 @@ export default function MeetupPageClient() {
               Join us for the historic first gathering of Daihatsu Rocky enthusiasts in Sri Lanka.
             </p>
 
-            {/* Live Countdown */}
-            <div className="meetup-countdown-grid" aria-label="Countdown to meetup">
-              {[
-                { label: "DAYS", value: countdown ? String(countdown.days).padStart(2, "0") : "--" },
-                { label: "HOURS", value: countdown ? String(countdown.hours).padStart(2, "0") : "--" },
-                { label: "MINS", value: countdown ? String(countdown.minutes).padStart(2, "0") : "--" },
-                { label: "SECS", value: countdown ? String(countdown.seconds).padStart(2, "0") : "--" },
-              ].map((unit) => (
-                <div key={unit.label} className="meetup-countdown-box">
-                  <div className="meetup-countdown-num">{unit.value}</div>
-                  <div className="meetup-countdown-label">{unit.label}</div>
-                </div>
-              ))}
-            </div>
+            {/* Live Rocky HEV Countdown */}
+            <RockyCountdown variant="full" />
           </div>
         </div>
       </section>

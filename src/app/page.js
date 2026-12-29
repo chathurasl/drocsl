@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import RockyCountdown from "../components/RockyCountdown";
 
 const allGalleryItems = [
   { src: "/images/cars_optimized/Lasadh-Colombo-1.jpg", alt: "Daihatsu Rocky - Lasadh", loc: "COLOMBO", tag: "LASADH" },
@@ -17,30 +18,9 @@ const allGalleryItems = [
   { src: "/images/cars_optimized/Ramith-Colombo-1.jpg", alt: "Daihatsu Rocky - Ramith", loc: "COLOMBO", tag: "RAMITH" },
 ];
 
-const EVENT_TARGET_MS = new Date("2027-01-30T09:00:00+05:30").getTime();
-
-function getTimeRemaining() {
-  const diff = Math.max(0, EVENT_TARGET_MS - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
-}
-
 export default function Home() {
   const [galleryItems, setGalleryItems] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [countdown, setCountdown] = useState(null);
-
-  useEffect(() => {
-    setCountdown(getTimeRemaining());
-    const timer = setInterval(() => {
-      setCountdown(getTimeRemaining());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   // 1. Load 3 random preview items on mount (ensuring at least one is Chathura's ride)
   useEffect(() => {
@@ -209,19 +189,7 @@ export default function Home() {
               <div className="meetup-spotlight-note">
                 R.S.V.P. · MEMBERS ONLY · ADMISSION BY INVITATION
               </div>
-              <div className="meetup-spotlight-countdown" aria-label="Countdown to meetup">
-                {[
-                  { label: "DAYS", value: countdown ? String(countdown.days).padStart(2, "0") : "--" },
-                  { label: "HRS", value: countdown ? String(countdown.hours).padStart(2, "0") : "--" },
-                  { label: "MIN", value: countdown ? String(countdown.minutes).padStart(2, "0") : "--" },
-                  { label: "SEC", value: countdown ? String(countdown.seconds).padStart(2, "0") : "--" },
-                ].map((unit) => (
-                  <div key={unit.label} className="meetup-spotlight-cd-box">
-                    <span className="meetup-spotlight-cd-num">{unit.value}</span>
-                    <span className="meetup-spotlight-cd-label">{unit.label}</span>
-                  </div>
-                ))}
-              </div>
+              <RockyCountdown variant="compact" />
               <div className="meetup-spotlight-actions">
                 <a href="/meetup" className="btn btn-primary">
                   View Meetup Details

@@ -2122,3 +2122,218 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+
+/* ----------------------------------------------------
+   Rocky HEV Digital Cluster Countdown
+   ---------------------------------------------------- */
+.rocky-cluster {
+  background: linear-gradient(180deg, rgba(20, 22, 27, 0.96) 0%, rgba(11, 12, 15, 0.98) 100%);
+  border: 1px solid var(--color-charcoal-light);
+  border-top: 2px solid #00C2FF;
+  padding: 20px 22px;
+  max-width: 680px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.rocky-cluster--compact {
+  margin: 0 0 24px 0;
+  max-width: 560px;
+  padding: 16px 18px;
+}
+
+.rocky-cluster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.rocky-ready-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #39E58C;
+  font-weight: 600;
+}
+
+.rocky-ready-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #39E58C;
+  box-shadow: 0 0 8px #39E58C;
+  animation: rockyPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes rockyPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.rocky-trip-meta {
+  color: #00C2FF;
+}
+
+.rocky-road-track {
+  margin-bottom: 16px;
+}
+
+.rocky-road-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  margin-bottom: 6px;
+}
+
+.rocky-road-lane {
+  position: relative;
+  height: 44px;
+  background-color: #0D0D0F;
+  border: 1px solid var(--color-charcoal-light);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.rocky-road-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00C2FF 0%, var(--color-warning-yellow) 100%);
+  box-shadow: 0 0 10px rgba(0, 194, 255, 0.6);
+  transition: width 0.6s ease;
+}
+
+.rocky-road-dashes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(242, 241, 237, 0.25) 0 12px,
+    transparent 12px 24px
+  );
+  animation: roadScroll 1.8s linear infinite;
+}
+
+@keyframes roadScroll {
+  from { background-position-x: 0; }
+  to { background-position-x: -24px; }
+}
+
+.rocky-vehicle-pos {
+  position: absolute;
+  bottom: 2px;
+  z-index: 2;
+  transition: left 0.6s ease;
+}
+
+.rocky-hev-svg {
+  width: 78px;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 194, 255, 0.25));
+  animation: rockyIdle 1.4s ease-in-out infinite;
+}
+
+@keyframes rockyIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+.rocky-finish-flag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 16px;
+  z-index: 1;
+}
+
+.rocky-dials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.rocky-dial-box {
+  background-color: var(--color-black);
+  border: 1px solid var(--color-charcoal-light);
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.rocky-dial-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--color-off-white);
+  text-shadow: 0 0 12px rgba(0, 194, 255, 0.25);
+}
+
+.rocky-cluster--compact .rocky-dial-num {
+  font-size: 30px;
+}
+
+.rocky-dial-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  margin-top: 5px;
+}
+
+.rocky-hev-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rocky-hev-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-steel);
+  letter-spacing: 0.08em;
+}
+
+.rocky-hev-meter {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.2fr;
+  gap: 4px;
+  height: 4px;
+}
+
+.rocky-hev-meter .seg-chg {
+  background-color: #00C2FF;
+  opacity: 0.7;
+}
+
+.rocky-hev-meter .seg-eco {
+  background-color: #39E58C;
+}
+
+.rocky-hev-meter .seg-pwr {
+  background-color: var(--color-red);
+  opacity: 0.8;
+}
+
+@media (max-width: 520px) {
+  .rocky-dials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
