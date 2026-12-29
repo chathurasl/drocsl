@@ -27,6 +27,7 @@ export default function Footer() {
               <li className={pathname === "/guides" ? "active" : ""}><a href="/guides">Guides & DIY</a></li>
               <li className={pathname === "/manuals" ? "active" : ""}><a href="/manuals">Manuals & Docs</a></li>
               <li className={pathname === "/projects" ? "active" : ""}><a href="/projects">Group Buys & Projects</a></li>
+              <li className={pathname === "/meetup" ? "active" : ""}><a href="/meetup">Inaugural Meetup</a></li>
             </ul>
           </div>
 

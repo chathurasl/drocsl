@@ -17,9 +17,30 @@ const allGalleryItems = [
   { src: "/images/cars_optimized/Ramith-Colombo-1.jpg", alt: "Daihatsu Rocky - Ramith", loc: "COLOMBO", tag: "RAMITH" },
 ];
 
+const EVENT_TARGET_MS = new Date("2027-01-30T09:00:00+05:30").getTime();
+
+function getTimeRemaining() {
+  const diff = Math.max(0, EVENT_TARGET_MS - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
 export default function Home() {
   const [galleryItems, setGalleryItems] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [countdown, setCountdown] = useState(null);
+
+  useEffect(() => {
+    setCountdown(getTimeRemaining());
+    const timer = setInterval(() => {
+      setCountdown(getTimeRemaining());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   // 1. Load 3 random preview items on mount (ensuring at least one is Chathura's ride)
   useEffect(() => {
@@ -169,6 +190,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Inaugural Meetup Spotlight */}
+      <section id="meetup-spotlight" className="meetup-spotlight-section">
+        <div className="container">
+          <div className="meetup-spotlight-card reveal">
+            <div className="meetup-spotlight-content">
+              <div className="section-tag">// UPCOMING EVENT · FIRST GATHERING</div>
+              <h2 className="section-title" style={{ marginBottom: "12px" }}>
+                INAUGURAL MEMBERS MEET UP
+              </h2>
+              <p style={{ color: "var(--color-steel)", maxWidth: "560px" }}>
+                Join us for the historic first gathering of Daihatsu Rocky enthusiasts in Sri Lanka.
+              </p>
+              <div className="meetup-spotlight-meta">
+                <span>📅 30TH JANUARY 2027 (SAT) · 9:00 AM ONWARDS</span>
+                <span>📍 NATURE LOVERS RESORT, WAGAWATTA, HORANA</span>
+              </div>
+              <div className="meetup-spotlight-note">
+                R.S.V.P. · MEMBERS ONLY · ADMISSION BY INVITATION
+              </div>
+              <div className="meetup-spotlight-countdown" aria-label="Countdown to meetup">
+                {[
+                  { label: "DAYS", value: countdown ? String(countdown.days).padStart(2, "0") : "--" },
+                  { label: "HRS", value: countdown ? String(countdown.hours).padStart(2, "0") : "--" },
+                  { label: "MIN", value: countdown ? String(countdown.minutes).padStart(2, "0") : "--" },
+                  { label: "SEC", value: countdown ? String(countdown.seconds).padStart(2, "0") : "--" },
+                ].map((unit) => (
+                  <div key={unit.label} className="meetup-spotlight-cd-box">
+                    <span className="meetup-spotlight-cd-num">{unit.value}</span>
+                    <span className="meetup-spotlight-cd-label">{unit.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="meetup-spotlight-actions">
+                <a href="/meetup" className="btn btn-primary">
+                  View Meetup Details
+                </a>
+                <a
+                  href="https://chat.whatsapp.com/JleDzMSLyuv3xAzv1WfDGD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  R.S.V.P. on WhatsApp
+                </a>
+              </div>
+            </div>
+            <a
+              href="/meetup"
+              className="meetup-spotlight-poster"
+              aria-label="View Inaugural Members Meet Up details"
+            >
+              <div className="bracket top-left"></div>
+              <div className="bracket top-right"></div>
+              <div className="bracket bottom-left"></div>
+              <div className="bracket bottom-right"></div>
+              <img
+                src="/images/events/inaugural-meetup-poster.jpeg"
+                alt="Inaugural Members Meet Up Poster"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* About Section */}
       <section id="about">
         <div className="container">
@@ -188,7 +273,7 @@ export default function Home() {
 
               <div className="stats-grid">
                 <div className="stat-card reveal reveal-delay-1">
-                  <div className="stat-num">70+</div>
+                  <div className="stat-num">170+</div>
                   <div className="stat-label">ACTIVE MEMBERS</div>
                 </div>
                 <div className="stat-card reveal reveal-delay-2">

@@ -63,6 +63,9 @@ export default function Header() {
             <a href="/projects" className={`nav-link-item ${pathname === "/projects" ? "active" : ""}`}>
               Projects
             </a>
+            <a href="/meetup" className={`nav-link-item ${pathname === "/meetup" ? "active" : ""}`}>
+              Meetup
+            </a>
           </div>
 
           {/* Persistent WhatsApp CTA on Mobile */}

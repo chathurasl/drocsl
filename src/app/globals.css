@@ -1841,3 +1841,284 @@ footer {
 
 
 
+
+
+/* ----------------------------------------------------
+   Inaugural Meetup Spotlight & Landing Page
+   ---------------------------------------------------- */
+.meetup-spotlight-section {
+  background-color: var(--color-charcoal);
+  border-top: 1px solid var(--color-charcoal-light);
+  border-bottom: 1px solid var(--color-charcoal-light);
+  padding: 56px 0;
+}
+
+.meetup-spotlight-card {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 40px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(212, 36, 28, 0.08) 0%, rgba(13, 13, 15, 0.96) 55%);
+  border: 1px solid var(--color-charcoal-light);
+  border-left: 4px solid var(--color-warning-yellow);
+  padding: 36px;
+}
+
+.meetup-spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-off-white);
+  margin: 18px 0 12px;
+}
+
+.meetup-spotlight-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meetup-spotlight-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-warning-yellow);
+  margin-bottom: 18px;
+}
+
+.meetup-spotlight-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 88px));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.meetup-spotlight-cd-box {
+  background-color: var(--color-black);
+  border: 1px solid var(--color-charcoal-light);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.meetup-spotlight-cd-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--color-warning-yellow);
+}
+
+.meetup-spotlight-cd-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  margin-top: 4px;
+}
+
+.meetup-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.meetup-spotlight-poster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border: 1px solid var(--color-charcoal-light);
+  background-color: var(--color-black);
+  padding: 14px;
+  transition: transform var(--transition-speed) var(--transition-easing),
+              border-color var(--transition-speed) var(--transition-easing);
+}
+
+.meetup-spotlight-poster:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-warning-yellow);
+}
+
+.meetup-spotlight-poster img {
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+/* /meetup page */
+.meetup-hero {
+  padding: 150px 0 64px;
+  border-bottom: 1px solid var(--color-charcoal-light);
+  background: radial-gradient(circle at top center, rgba(242, 183, 5, 0.09), transparent 60%);
+}
+
+.meetup-hero-inner {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.meetup-hero-title {
+  font-size: clamp(44px, 6vw, 68px);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.meetup-hero-subtitle {
+  margin: 0 auto 32px;
+  color: var(--color-steel);
+}
+
+.meetup-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(84px, 120px));
+  justify-content: center;
+  gap: 14px;
+}
+
+.meetup-countdown-box {
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal-light);
+  padding: 16px 12px;
+}
+
+.meetup-countdown-num {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--color-warning-yellow);
+}
+
+.meetup-countdown-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-steel);
+  margin-top: 6px;
+}
+
+.meetup-details-section {
+  padding: 72px 0 96px;
+}
+
+.meetup-layout-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.meetup-poster-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal-light);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color var(--transition-speed) var(--transition-easing);
+}
+
+.meetup-poster-frame:hover {
+  border-color: var(--color-warning-yellow);
+}
+
+.meetup-poster-img {
+  width: 100%;
+  height: auto;
+}
+
+.meetup-poster-zoom {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-steel);
+  text-align: center;
+}
+
+.meetup-lead {
+  color: var(--color-steel);
+  margin-bottom: 20px;
+}
+
+.meetup-notice-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-warning-yellow);
+  background-color: rgba(242, 183, 5, 0.1);
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  padding: 8px 14px;
+  margin-bottom: 24px;
+}
+
+.meetup-spec-table {
+  margin-bottom: 28px;
+}
+
+.meetup-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.meetup-highlights {
+  display: grid;
+  gap: 16px;
+  border-top: 1px solid var(--color-charcoal-light);
+  padding-top: 24px;
+}
+
+.meetup-highlight-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.meetup-highlight-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-red);
+  padding-top: 2px;
+}
+
+.meetup-highlight-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.meetup-highlight-item p {
+  font-size: 14px;
+  color: var(--color-steel);
+}
+
+@media (max-width: 900px) {
+  .meetup-spotlight-card,
+  .meetup-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meetup-spotlight-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .meetup-countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
