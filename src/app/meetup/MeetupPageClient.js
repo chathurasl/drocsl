@@ -98,8 +98,9 @@ export default function MeetupPageClient() {
               <div className="section-tag">// OFFICIAL INVITATION</div>
               <h2 className="section-title">DAIHATSU ROCKY CLUB SRI LANKA</h2>
               <p className="meetup-lead">
-                You are cordially invited to the club&apos;s inaugural island-wide members meetup. Bring your Rocky,
-                connect with fellow owners face-to-face, and be part of our first official chapter milestone.
+                You are cordially invited to the club&apos;s inaugural island-wide members meetup. Both Daihatsu Rocky
+                and Toyota Raize owners are warmly welcome — bring your ride, connect with fellow owners face-to-face,
+                and be part of our first official chapter milestone.
               </p>
 
               <div className="meetup-notice-pill">

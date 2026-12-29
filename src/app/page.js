@@ -180,7 +180,8 @@ export default function Home() {
                 INAUGURAL MEMBERS MEET UP
               </h2>
               <p style={{ color: "var(--color-steel)", maxWidth: "560px" }}>
-                Join us for the historic first gathering of Daihatsu Rocky enthusiasts in Sri Lanka.
+                Join us for the historic first gathering of Daihatsu Rocky enthusiasts in Sri Lanka. Both Daihatsu
+                Rocky and Toyota Raize owners are warmly welcome!
               </p>
               <div className="meetup-spotlight-meta">
                 <span>📅 30TH JANUARY 2027 (SAT) · 9:00 AM ONWARDS</span>
